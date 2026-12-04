@@ -2432,7 +2432,12 @@ public class BgGraphBuilder {
 
     public static String unitized_string_static_no_interpretation_short(double value) {
         final boolean domgdl = Pref.getString("units", "mgdl").equals("mgdl");
-        final DecimalFormat df = new DecimalFormat("#");
+        final DecimalFormat df;
+        if (Pref.getBoolean("force_decimalpoint", false)) {
+            df = new DecimalFormat("#", DecimalFormatSymbols.getInstance(Locale.US));
+        } else {
+            df = new DecimalFormat("#");
+        }
         if (domgdl) {
             df.setMaximumFractionDigits(0);
         } else {
@@ -2442,7 +2447,12 @@ public class BgGraphBuilder {
     }
 
     public static String unitized_string(double value, boolean doMgdl) {
-        final DecimalFormat df = new DecimalFormat("#");
+        final DecimalFormat df;
+        if (Pref.getBoolean("force_decimalpoint", false)) {
+            df = new DecimalFormat("#", DecimalFormatSymbols.getInstance(Locale.US));
+        } else {
+            df = new DecimalFormat("#");
+        }
         if (value >= 1000) {
             return "HIGH";
         } else if (value >= 6) {

@@ -397,6 +397,14 @@
                     android:switchTextOff="@string/short_off_text_for_switches"
                     android:switchTextOn="@string/short_on_text_for_switches"
                     android:title="@string/force_english_text" />
+                <SwitchPreference
+                    android:defaultValue="false"
+                    android:key="force_decimalpoint"
+                    android:summary="@string/using_local_decimal"
+                    android:summaryOn="@string/forcing_decimal_point"
+                    android:switchTextOff="@string/short_off_text_for_switches"
+                    android:switchTextOn="@string/short_on_text_for_switches"
+                    android:title="@string/force_decimal_point" />
                 <ListPreference
                     android:defaultValue="en"
                     android:entries="@array/LocaleChoices"

@@ -867,6 +867,9 @@
     <string name="force_english_text">Force English Text</string>
     <string name="using_local_language">Currently using your device\'s local language</string>
     <string name="forcing_alternate_language">Currently forcing use of alternate language</string>
+    <string name="force_decimal_point">Force Decimal Point</string>
+    <string name="using_local_decimal">Currently using the language decimal</string>
+    <string name="forcing_decimal_point">Currently forcing use of decimal point</string>
     <string name="need_alternate_language">If you need an alternate language translation within xDrip</string>
     <string name="chosse_language">Choose a specific language</string>
     <string name="widget_range_lines">Widget Range Lines</string>
