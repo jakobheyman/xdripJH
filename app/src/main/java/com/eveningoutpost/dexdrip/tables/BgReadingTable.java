@@ -140,8 +140,17 @@ public class BgReadingTable extends BaseListActivity implements NavigationDrawer
                     + " " + (!bgReading.isBackfilled() ? bgReading.slopeArrow() : ""));
             tag.raw_data_value.setText("Raw: " + JoH.qs(BgGraphBuilder.unitized(bgReading.raw_data, domgdl), 2));
             tag.raw_data_slope.setText("OOP-bg: " + JoH.qs(BgGraphBuilder.unitized(bgReading.oop_calibrated_value, domgdl), (domgdl ? 0 : 2)));
-            //tag.raw_data_value.setText(bgReading.age_adjusted_raw_value > 0 ? "Aged raw: " + JoH.qs(bgReading.age_adjusted_raw_value, 2) : "");
-            //tag.raw_data_slope.setText(bgReading.isBackfilled() ? ("Backfilled" + " " + ((bgReading.source_info != null) ? bgReading.source_info : "")) : "Raw: " + JoH.qs(bgReading.raw_data, 2) + " " + ((bgReading.source_info != null) ? bgReading.source_info : ""));
+            // tag.raw_data_value.setText(bgReading.age_adjusted_raw_value > 0 ? "Aged raw: " + JoH.qs(bgReading.age_adjusted_raw_value, 2) : "");
+            //
+            // final String sourceInfo = (bgReading.source_info != null) ? bgReading.source_info : "";
+            // if (bgReading.isBackfilled()) {
+            //     tag.raw_data_slope.setText(("Backfilled " + sourceInfo).trim());
+            // } else if (bgReading.isRawAvailable()) {
+            //     tag.raw_data_slope.setText(("Raw: " + JoH.qs(bgReading.raw_data, 2) + " " + sourceInfo).trim());
+            // } else {
+            //     tag.raw_data_slope.setText(sourceInfo);
+            // }
+
             tag.raw_data_timestamp.setText(new Date(bgReading.timestamp).toString());
 
             if (bgReading.ignoreForStats) {
