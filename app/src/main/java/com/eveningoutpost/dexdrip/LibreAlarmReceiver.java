@@ -54,6 +54,9 @@ public class LibreAlarmReceiver extends BroadcastReceiver {
     private static long newest_cmp = -1;
     private static final Object lock = new Object();
     private static long sensorAge = 0;
+    // The vendor app shows nothing during a sensor's first hour, and readings from it can be far off (#4847).
+    // The vendor app may extend the warm-up, so this is a minimum.
+    private static final int WARM_UP_MINUTES = 5; // xdripJH: changed 60 to 5
     private static long timeShiftNearest = -1;
     public static final String LIBRE_SOURCE_INFO = "Libre2";
 
@@ -214,16 +217,21 @@ public class LibreAlarmReceiver extends BroadcastReceiver {
 
         boolean use_smoothed_data = Pref.getBooleanDefaultFalse("libre_use_smoothed_data");
         if (use_smoothed_data) {
-            readingData.calculateSmoothDataImproved(libreTrendPoints, bg_val_exists);
+            readingData.calculateSmoothDataImproved(libreTrendPoints, bg_val_exists, WARM_UP_MINUTES);
         }
         if (Pref.getBooleanDefaultFalse("external_blukon_algorithm") != false) {
             Log.wtf(TAG, "Error external_blukon_algorithm should be false here");
         }
         boolean use_raw = Pref.getString("calibrate_external_libre_2_algorithm_type", "calibrate_raw").equals("calibrate_raw");
-        CalculateFromDataTransferObject(readingData, use_smoothed_data, use_raw);
+        CalculateFromDataTransferObject(readingData, use_smoothed_data, use_raw, false); // xdripJH: changed true to false for skip_warm_up
     }
 
     public static void CalculateFromDataTransferObject(ReadingData readingData, boolean use_smoothed_data, boolean use_raw) {
+        CalculateFromDataTransferObject(readingData, use_smoothed_data, use_raw, false);
+    }
+
+    // skip_warm_up needs a sensor time on every trend and history record, which the NFC and Bluetooth readers set.
+    private static void CalculateFromDataTransferObject(ReadingData readingData, boolean use_smoothed_data, boolean use_raw, boolean skip_warm_up) {
         Log.i(TAG, "CalculateFromDataTransferObject called");
         // insert any recent data we can
         val segmentation_timeslice = DexCollectionType.getCurrentDeduplicationPeriod();
@@ -321,6 +329,17 @@ public class LibreAlarmReceiver extends BroadcastReceiver {
         }
     }
 
+
+    private static List<GlucoseData> afterWarmUp(final List<GlucoseData> records) {
+        if (records == null) return null;
+        final List<GlucoseData> result = new ArrayList<>();
+        for (final GlucoseData gd : records) {
+            if (gd.sensorTime >= WARM_UP_MINUTES) {
+                result.add(gd);
+            }
+        }
+        return result;
+    }
 
     public static void insertFromHistory(final List<GlucoseData> mHistory, final boolean use_raw) {
         val timeslice = DexCollectionType.getCurrentDeduplicationPeriod();
